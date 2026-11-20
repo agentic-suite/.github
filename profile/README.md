@@ -73,7 +73,7 @@ harness the four capabilities that matter.
 | [agentkeys](https://github.com/agentic-suite/agentsec-agentkeys) | Never-in-context credential broker + revocation (refs → egress-bound tokens; `revoke` ≤1s; stdio MCP virtualization) | **v0.1.0 shipped** — [PyPI](https://pypi.org/project/agentsec-agentkeys/0.1.0/) · [release notes](https://github.com/agentic-suite/agentsec-agentkeys/blob/v0.1.0/docs/release/v0.1.0/RELEASE_NOTES.md) · unsigned |
 | [agentseatbelt](https://github.com/agentic-suite/agentsec-agentseatbelt) | Portable local enforcement, macOS-first | planned |
 | [agentkernel](https://github.com/agentic-suite/agentsec-agentkernel) | Linux eBPF visibility + enforcement | planned |
-| [agenthalt](https://github.com/agentic-suite/agentsec-agenthalt) | Universal kill-switch + evidence preservation | planned |
+| [agenthalt](https://github.com/agentic-suite/agentsec-agenthalt) | Universal kill-switch + evidence preservation (composed stop across process/credentials/gateway/sandbox; proof-of-stop receipt) | **v0.1.0 planned** — [PRD](https://github.com/agentic-suite/agentsec-agenthalt/blob/main/docs/prd/README.md) · [WBS](https://github.com/agentic-suite/agentsec-agenthalt/blob/main/docs/wbs/v0.1.0/wbs-v0.1.0-index.md) |
 | [policyweave](https://github.com/agentic-suite/agentsec-policyweave) | One Cedar policy → every harness format | planned |
 | [agentdrill](https://github.com/agentic-suite/agentsec-agentdrill) | Continuous adversarial testing — reproducible attack packs vs. deployed defenses, honest published results | **v0.1.0 shipped** |
 | [agentcomply](https://github.com/agentic-suite/agentsec-agentcomply) | SOC 2 / ISO 42001 evidence automation | planned |

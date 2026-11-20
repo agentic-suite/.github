@@ -3,7 +3,8 @@
 > **Shipped:** [agentwatch](https://github.com/agentic-suite/agentsec-agentwatch) **v0.3.0** (telemetry +
 > security-event layer), [agentdrill](https://github.com/agentic-suite/agentsec-agentdrill) **v0.1.0**
 > (adversarial testing), and [agentpolicy](https://github.com/agentic-suite/agentsec-agentpolicy) **v0.1.0**
-> (the Cedar policy decision point). Wave 0's remaining tools (agentkeys, agenthalt) are in progress.
+> (the Cedar policy decision point). Wave 0's remaining tools (agentkeys, agenthalt) are **planned** — their
+> PRDs and WBS are complete.
 
 **One brand, one install.** Each wave proves exactly one headline capability — and no wave ships
 unless its tools can be demoed to a real user in under 10 minutes.
@@ -25,7 +26,9 @@ default). Shipped as **one** install, not five launches.
 - **agentwatch v0.3.0 ✅ shipped** — record every tool call; OpenTelemetry GenAI + the open security-event schema
 - **agentpolicy v0.1.0 ✅ shipped** — Cedar PDP: allow / deny / ask / rate-limit / redact
 - **agentkeys v0.1** — never-in-context credential broker + one-command revoke
-- **agenthalt v0.1** — halt/pause across layers + evidence snapshot
+- **agenthalt v0.1.0 planned** — composed stop across layers + evidence snapshot + proof-of-stop receipt
+  ([PRD](https://github.com/agentic-suite/agentsec-agenthalt/blob/main/docs/prd/README.md) ·
+  [WBS](https://github.com/agentic-suite/agentsec-agenthalt/blob/main/docs/wbs/v0.1.0/wbs-v0.1.0-index.md))
 - **agentdrill v0.1.0 ✅ shipped** — attack packs that gate the rest
 - **agentinbox v0.1.0 ✅ shipped** — the human half of every ask-gate: decision-ready cards, terminal /
   desktop / CI / signed-webhook answers (no chat platform required), timeout = deny, escalation, flood
