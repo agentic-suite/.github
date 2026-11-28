@@ -72,9 +72,9 @@ running side by side.
 
 - **Nothing is lost.** For each primitive, one existing copy is the base, and every feature of the other copies
   is ported into it. A feature is dropped only with a written waiver.
-- **One namespace.** Every tool moves into `agentsec`: `agentsec.core`, `agentsec.policy`, `agentsec.watch`,
-  and so on. The old per-tool names are dropped, not aliased. All tools switch together in one rename-only
-  release, because their wire protocols tie them together.
+- **One repo, one namespace.** Every tool repo is brought into `agentsec-core` with its history and renamed
+  into `agentsec` as it lands (`agentsec.core`, `agentsec.policy`, `agentsec.watch`, and so on). The old
+  per-tool names are dropped, not aliased, and the old repos are archived.
 - **Platform-independent.** The primitives depend on no agent framework, model or vendor. Thin adapters cover
   Claude Code hooks, Codex CLI, LangGraph, OpenAI Agents SDK, CrewAI, PydanticAI, ADK, AutoGen, LlamaIndex,
   smolagents and MCP.
@@ -97,10 +97,9 @@ attack packs. Those stay in their tools.
 
 | Release | Target | Scope |
 |---|---|---|
-| Design | 2026-12-07 → 12-11 | Confirm the feature inventory; decision records; interfaces and contract tests |
-| core v0.1.0 | 2026-12-24 | The primitives, with agentpolicy's features ported |
-| Cutover | 2027-01 | Rename-only release of every tool into the `agentsec` namespace |
-| Next waves | 2027-01 → 03 | agentwatch, then agentkeys, agentinbox and agenthalt, then agentdrill and agentgate |
+| Consolidate + design | 2026-11-29 → 12-04 | Bring every tool repo in, renamed; confirm the inventory; decision records; interfaces and contract tests |
+| v0.1.0 | 2026-12-24 | All tool repos consolidated into `agentsec-core` and renamed; the primitives with agentpolicy's features ported; `agentsec.policy` on the core |
+| Next waves | 2027-01 → 03 | watch, then keys, inbox and halt, then drill and gate, each moved onto the core |
 
 > **Status:** v0.1.0 is **in planning**, with no code yet. The repository is private during design and opens
 > when its release criteria are met. Dates are targets and will move if capacity changes.
