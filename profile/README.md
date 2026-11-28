@@ -65,40 +65,51 @@ harness the four capabilities that matter.
 
 ## Foundation: agentsec-core (v0.1.0 in planning)
 
-The tools above each grew their own audit log, decision types, approval flow, framework adapters, and
-telemetry. **agentsec-core** replaces those copies with one shared set of primitives, so the stack composes
-instead of running side by side. Each primitive is extracted from the strongest existing implementation, and
-it enters the core only when two or more tools need it.
+The tools above each grew their own copy of the same building blocks: seven hash-chained evidence logs, eight
+approval flows, six sets of framework adapters, four signing models, and four exit-code tables that disagree.
+**agentsec-core** replaces those copies with one shared set of primitives, so the stack composes instead of
+running side by side.
+
+- **Nothing is lost.** For each primitive, one existing copy is the base, and every feature of the other copies
+  is ported into it. A feature is dropped only with a written waiver.
+- **One namespace.** Every tool moves into `agentsec`: `agentsec.core`, `agentsec.policy`, `agentsec.watch`,
+  and so on. The old per-tool names are dropped, not aliased. All tools switch together in one rename-only
+  release, because their wire protocols tie them together.
+- **Platform-independent.** The primitives depend on no agent framework, model or vendor. Thin adapters cover
+  Claude Code hooks, Codex CLI, LangGraph, OpenAI Agents SDK, CrewAI, PydanticAI, ADK, AutoGen, LlamaIndex,
+  smolagents and MCP.
 
 | # | Primitive | What every tool gets |
 |---|---|---|
-| P1 | Evidence ledger | Append-only, hash-chained, optionally signed; one event schema, one on-disk format |
-| P2 | Decision model | `allow / deny / ask / rate_limit / redact`, with reason, policy clause, and ledger reference |
-| P3 | Approval protocol | `request → pending → approved / denied / expired`; timeout means deny; LangGraph `interrupt()` bridge |
-| P4 | Guard adapters | One tool-call model, with shims for Claude Code hooks, Codex CLI, LangGraph, OpenAI Agents SDK, and MCP |
+| P1 | Evidence ledger | Hash-chained and append-only; keyed signing with key rotation; retention and legal holds that keep the chain verifiable; RFC 3161 notarization; AAT, OCSF and CloudEvents exports; offline verification |
+| P2 | Decision model | `allow / deny / ask / rate_limit / redact`, with reason, provenance and ledger reference |
+| P3 | Approval protocol | Timeout means deny; bound to the exact action; dual control, step-up, break-glass, escalation, flood protection |
+| P4 | Guard adapters | One tool-call model, mapping 1:1 to MCP `tools/call` |
 | P5 | Drive adapters | `run(agent, scenario) → trajectory`, for testing agents |
-| P6 | Trajectory model | One schema shared by testing, telemetry, and evaluation |
-| P7 | Judge interface | `judge(rubric, item) → score + rationale`, with a calibration hook |
-| P8 | Telemetry | OpenTelemetry spans following the GenAI semantic conventions |
-| P9 | Budget | Tokens, money, time, and steps, with hard-stop or downgrade |
-| P10 | Evidence reporter | Results JSON → generated headline numbers and confidence intervals |
+| P6 | Trajectory model | One schema shared by testing, telemetry and evaluation |
+| P7 | Judge interface | Rubric scoring, with calibration against human labels |
+| P8 | Telemetry | OpenTelemetry spans on a pinned GenAI semantic-conventions version |
+| P9 | Budget | Cost scopes with warn, downgrade or hard stop; split across child agents |
+| P10 | Evidence reporter | Results files as the source of truth; counts recomputed at read time; a stale-audit for every number in prose |
 
-Out of scope for the core: policy engines, credential backends, process control, MCP transport, UIs, and
+Out of scope for the core: policy engines, credential backends, process control, MCP transport, UIs and
 attack packs. Those stay in their tools.
 
-| Phase | Dates | Scope |
+| Release | Target | Scope |
 |---|---|---|
-| 1. Design | 2026-12-07 → 2026-12-11 | Inventory of existing implementations; one decision record per primitive; interfaces and contract tests |
-| 2. Core v0.1.0 | 2026-12-14 → 2026-12-24 | Implement the primitives; move agentpolicy and agentwatch onto the core |
+| Design | 2026-12-07 → 12-11 | Confirm the feature inventory; decision records; interfaces and contract tests |
+| core v0.1.0 | 2026-12-24 | The primitives, with agentpolicy's features ported |
+| Cutover | 2027-01 | Rename-only release of every tool into the `agentsec` namespace |
+| Next waves | 2027-01 → 03 | agentwatch, then agentkeys, agentinbox and agenthalt, then agentdrill and agentgate |
 
-> **Status:** v0.1.0 is **in planning**, with no code yet. The repository is private during design and
-> opens when there is something usable.
+> **Status:** v0.1.0 is **in planning**, with no code yet. The repository is private during design and opens
+> when its release criteria are met. Dates are targets and will move if capacity changes.
 
 ## The stack
 
 | Tool | Role | Status |
 |---|---|---|
-| agentsec-core | Shared core: evidence ledger, decision model, approval protocol, adapters, telemetry, budgets | **v0.1.0 planning** (private during design) |
+| agentsec-core | Shared core: evidence ledger, decisions, approvals, adapters, telemetry, budgets, evidence reports, under one `agentsec` namespace | **v0.1.0 planning** (private during design) |
 | [agentwatch](https://github.com/agentic-suite/agentsec-agentwatch) | OTel GenAI telemetry + security-event schema | **v0.3.0 shipped** |
 | [agentpolicy](https://github.com/agentic-suite/agentsec-agentpolicy) | Cedar PDP: allow/deny/ask/rate-limit/redact | **v0.1.0 shipped** |
 | [agentgate](https://github.com/agentic-suite/agentsec-agentgate) | MCP OAuth 2.1 authorization proxy | planned |
