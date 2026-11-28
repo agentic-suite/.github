@@ -63,10 +63,42 @@ harness the four capabilities that matter.
 | **Block / limit** | Allow / deny / ask / rate-limit / redact enforcement |
 | **Revoke** | Credential brokering and one-action revocation |
 
+## Foundation: agentsec-core (v0.1.0 in planning)
+
+The tools above each grew their own audit log, decision types, approval flow, framework adapters, and
+telemetry. **agentsec-core** replaces those copies with one shared set of primitives, so the stack composes
+instead of running side by side. Each primitive is extracted from the strongest existing implementation, and
+it enters the core only when two or more tools need it.
+
+| # | Primitive | What every tool gets |
+|---|---|---|
+| P1 | Evidence ledger | Append-only, hash-chained, optionally signed; one event schema, one on-disk format |
+| P2 | Decision model | `allow / deny / ask / rate_limit / redact`, with reason, policy clause, and ledger reference |
+| P3 | Approval protocol | `request → pending → approved / denied / expired`; timeout means deny; LangGraph `interrupt()` bridge |
+| P4 | Guard adapters | One tool-call model, with shims for Claude Code hooks, Codex CLI, LangGraph, OpenAI Agents SDK, and MCP |
+| P5 | Drive adapters | `run(agent, scenario) → trajectory`, for testing agents |
+| P6 | Trajectory model | One schema shared by testing, telemetry, and evaluation |
+| P7 | Judge interface | `judge(rubric, item) → score + rationale`, with a calibration hook |
+| P8 | Telemetry | OpenTelemetry spans following the GenAI semantic conventions |
+| P9 | Budget | Tokens, money, time, and steps, with hard-stop or downgrade |
+| P10 | Evidence reporter | Results JSON → generated headline numbers and confidence intervals |
+
+Out of scope for the core: policy engines, credential backends, process control, MCP transport, UIs, and
+attack packs. Those stay in their tools.
+
+| Phase | Dates | Scope |
+|---|---|---|
+| 1. Design | 2026-12-07 → 2026-12-11 | Inventory of existing implementations; one decision record per primitive; interfaces and contract tests |
+| 2. Core v0.1.0 | 2026-12-14 → 2026-12-24 | Implement the primitives; move agentpolicy and agentwatch onto the core |
+
+> **Status:** v0.1.0 is **in planning**, with no code yet. The repository is private during design and
+> opens when there is something usable.
+
 ## The stack
 
 | Tool | Role | Status |
 |---|---|---|
+| agentsec-core | Shared core: evidence ledger, decision model, approval protocol, adapters, telemetry, budgets | **v0.1.0 planning** (private during design) |
 | [agentwatch](https://github.com/agentic-suite/agentsec-agentwatch) | OTel GenAI telemetry + security-event schema | **v0.3.0 shipped** |
 | [agentpolicy](https://github.com/agentic-suite/agentsec-agentpolicy) | Cedar PDP: allow/deny/ask/rate-limit/redact | **v0.1.0 shipped** |
 | [agentgate](https://github.com/agentic-suite/agentsec-agentgate) | MCP OAuth 2.1 authorization proxy | planned |
