@@ -8,6 +8,9 @@
 > [agentinbox](https://github.com/agentic-suite/agentsec-agentinbox) **v0.1.0**, and
 > [agentkeys](https://github.com/agentic-suite/agentsec-agentkeys) **v0.1.0**.
 >
+> These releases shipped from their own repositories, which are now **archived**. All development continues in
+> one repository, [agentsec-core](https://github.com/agentic-suite/agentsec-core), where each tool is a component (`agentsec.policy`, `agentsec.watch`, …).
+>
 > - **agentinbox v0.1.0** — the **approval control plane** for consequential agent actions: decision-ready
 >   cards, terminal / desktop / CI / signed-webhook answers (no chat platform required), timeout = deny,
 >   escalation, flood protection, and hash-chained evidence. Shipped on PyPI
@@ -63,7 +66,7 @@ harness the four capabilities that matter.
 | **Block / limit** | Allow / deny / ask / rate-limit / redact enforcement |
 | **Revoke** | Credential brokering and one-action revocation |
 
-## Foundation: agentsec-core (v0.1.0 in planning)
+## One repository: agentsec-core (v0.1.0 in progress)
 
 The tools above each grew their own copy of the same building blocks: seven hash-chained evidence logs, eight
 approval flows, six sets of framework adapters, four signing models, and four exit-code tables that disagree.
@@ -72,9 +75,9 @@ running side by side.
 
 - **Nothing is lost.** For each primitive, one existing copy is the base, and every feature of the other copies
   is ported into it. A feature is dropped only with a written waiver.
-- **One repo, one namespace.** Every tool repo is brought into `agentsec-core` with its history and renamed
-  into `agentsec` as it lands (`agentsec.core`, `agentsec.policy`, `agentsec.watch`, and so on). The old
-  per-tool names are dropped, not aliased, and the old repos are archived.
+- **One repo, one namespace.** Every tool repo has been brought into `agentsec-core` and renamed into
+  `agentsec` (`agentsec.core`, `agentsec.policy`, `agentsec.watch`, and so on). The old per-tool names are
+  dropped, not aliased, and the old repos are archived.
 - **Platform-independent.** The primitives depend on no agent framework, model or vendor. Thin adapters cover
   Claude Code hooks, Codex CLI, LangGraph, OpenAI Agents SDK, CrewAI, PydanticAI, ADK, AutoGen, LlamaIndex,
   smolagents and MCP.
@@ -97,45 +100,38 @@ attack packs. Those stay in their tools.
 
 | Release | Target | Scope |
 |---|---|---|
-| Consolidate + design | 2026-11-29 → 12-04 | Bring every tool repo in, renamed; confirm the inventory; decision records; interfaces and contract tests |
+| Consolidate + design | 2026-11-29 → 12-04 | Every tool repo brought in and renamed, sources archived (done 2026-11-29); confirm the inventory; decision records; interfaces and contract tests |
 | v0.1.0 | 2026-12-24 | All tool repos consolidated into `agentsec-core` and renamed; the primitives with agentpolicy's features ported; `agentsec.policy` on the core |
 | Next waves | 2027-01 → 03 | watch, then keys, inbox and halt, then drill and gate, each moved onto the core |
 
-> **Status:** v0.1.0 is **in planning**, with no code yet. The repository is private during design and opens
-> when its release criteria are met. Dates are targets and will move if capacity changes.
+> **Status:** consolidation is done: every tool's code is in `agentsec-core`, renamed, with its test suite
+> passing, and the old repositories are archived. v0.1.0 is **in progress**. The repository is private during
+> development and opens when its release criteria are met. Dates are targets and will move if capacity changes.
 
 ## The stack
 
-| Tool | Role | Status |
+Every tool below is a component of [agentsec-core](https://github.com/agentic-suite/agentsec-core) (`src/agentsec/<component>/`), published as its own
+`agentsec-<component>` package. The last releases from the old, now archived, repositories are linked for history.
+
+| Component | Role | Status |
 |---|---|---|
-| agentsec-core | Shared core: evidence ledger, decisions, approvals, adapters, telemetry, budgets, evidence reports, under one `agentsec` namespace | **v0.1.0 planning** (private during design) |
-| [agentwatch](https://github.com/agentic-suite/agentsec-agentwatch) | OTel GenAI telemetry + security-event schema | **v0.3.0 shipped** |
-| [agentpolicy](https://github.com/agentic-suite/agentsec-agentpolicy) | Cedar PDP: allow/deny/ask/rate-limit/redact | **v0.1.0 shipped** |
-| [agentgate](https://github.com/agentic-suite/agentsec-agentgate) | MCP OAuth 2.1 authorization proxy | planned |
-| [agentkeys](https://github.com/agentic-suite/agentsec-agentkeys) | Never-in-context credential broker + revocation (refs → egress-bound tokens; `revoke` ≤1s; stdio MCP virtualization) | **v0.1.0 shipped** — [PyPI](https://pypi.org/project/agentsec-agentkeys/0.1.0/) · [release notes](https://github.com/agentic-suite/agentsec-agentkeys/blob/v0.1.0/docs/release/v0.1.0/RELEASE_NOTES.md) · unsigned |
+| `agentsec.core` | Shared core: evidence ledger, decisions, approvals, adapters, telemetry, budgets, evidence reports | **v0.1.0 in progress** (private during development) |
+| `agentsec.watch` | OTel GenAI telemetry + security-event schema | last release **v0.3.0** ([archived repo](https://github.com/agentic-suite/agentsec-agentwatch)); in agentsec-core |
+| `agentsec.policy` | Cedar PDP: allow/deny/ask/rate-limit/redact | last release **v0.1.0** ([archived repo](https://github.com/agentic-suite/agentsec-agentpolicy)); in agentsec-core, moving onto the core in v0.1.0 |
+| `agentsec.gate` | MCP OAuth 2.1 authorization proxy | planned; seeded in agentsec-core |
+| `agentsec.keys` | Never-in-context credential broker + revocation (refs → egress-bound tokens; `revoke` ≤1s; stdio MCP virtualization) | last release **v0.1.0** ([archived repo](https://github.com/agentic-suite/agentsec-agentkeys), [PyPI](https://pypi.org/project/agentsec-agentkeys/0.1.0/), unsigned); in agentsec-core |
 | [agentseatbelt](https://github.com/agentic-suite/agentsec-agentseatbelt) | Portable local enforcement, macOS-first | planned |
 | [agentkernel](https://github.com/agentic-suite/agentsec-agentkernel) | Linux eBPF visibility + enforcement | planned |
-| [agenthalt](https://github.com/agentic-suite/agentsec-agenthalt) | Universal kill-switch + evidence preservation (composed stop across process/credentials/gateway/sandbox; proof-of-stop receipt) | **v0.1.0 planned** — [PRD](https://github.com/agentic-suite/agentsec-agenthalt/blob/main/docs/prd/README.md) · [WBS](https://github.com/agentic-suite/agentsec-agenthalt/blob/main/docs/wbs/v0.1.0/wbs-v0.1.0-index.md) |
+| `agentsec.halt` | Universal kill-switch + evidence preservation (composed stop across process/credentials/gateway/sandbox; proof-of-stop receipt) | not yet released ([archived repo](https://github.com/agentic-suite/agentsec-agenthalt)); in agentsec-core |
 | [policyweave](https://github.com/agentic-suite/agentsec-policyweave) | One Cedar policy → every harness format | planned |
-| [agentdrill](https://github.com/agentic-suite/agentsec-agentdrill) | Continuous adversarial testing — reproducible attack packs vs. deployed defenses, honest published results | **v0.1.0 shipped** |
+| `agentsec.drill` | Continuous adversarial testing — reproducible attack packs vs. deployed defenses, honest published results | last release **v0.1.0** ([archived repo](https://github.com/agentic-suite/agentsec-agentdrill)); in agentsec-core |
 | [agentcomply](https://github.com/agentic-suite/agentsec-agentcomply) | SOC 2 / ISO 42001 evidence automation | planned |
-| [agentinbox](https://github.com/agentic-suite/agentsec-agentinbox) | Ask-gate consumer — the approval control plane for consequential agent actions (terminal/desktop/CI/webhook; no chat platform required) | **v0.1.0 shipped** |
+| `agentsec.inbox` | Ask-gate consumer — the approval control plane for consequential agent actions (terminal/desktop/CI/webhook; no chat platform required) | last release **v0.1.0** ([archived repo](https://github.com/agentic-suite/agentsec-agentinbox)); in agentsec-core |
 | [agentdiff](https://github.com/agentic-suite/agentsec-agentdiff) | Dry-run "would-have-blocked" conversion | planned |
 
-> Status reflects reality. Each repo is published as it becomes usable, not before.
-
-## Superseded repositories
-
-Earlier prototypes have been folded into the stack above and **archived** (read-only, not deleted).
-They remain available for history and incoming links, but all future work happens in the successor
-repositories.
-
-| Archived (superseded) | Replaced by |
-|---|---|
-| [mcplex](https://github.com/agentic-suite/mcplex) | [agentkeys](https://github.com/agentic-suite/agentsec-agentkeys) |
-| [agent-tooltrust](https://github.com/agentic-suite/agent-tooltrust) | [agentgate](https://github.com/agentic-suite/agentsec-agentgate) |
-| [ai-loopguard](https://github.com/agentic-suite/ai-loopguard) | [agenthalt](https://github.com/agentic-suite/agentsec-agenthalt) |
-| agent-eval-forge (retired; retained privately) | [agentdrill](https://github.com/agentic-suite/agentsec-agentdrill) |
+> Status reflects reality. Each component is published as it becomes usable, not before. The earlier
+> prototypes (mcplex, agent-tooltrust, ai-loopguard, ai-tierforge, agent-eval-forge) are
+> archived too; their code is in agentsec-core.
 
 ## Principles
 
@@ -168,7 +164,7 @@ It installs the Claude Code hooks and a local daemon, records every tool call (a
 by default), and enforces nothing until you opt in. `agentsec init --enforce` turns on the policy
 gates.
 
-> **Status:** the three tools above are **installable today**; the one-command CLI **ships with Wave 0
+> **Status:** these are the last releases from the archived repositories and are **installable today**; the one-command CLI **ships with Wave 0
 > and is not yet published**. This is the intended UX, published early so we can be held to it.
 
 ## Get involved
