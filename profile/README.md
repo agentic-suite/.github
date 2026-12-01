@@ -12,7 +12,7 @@ Open source (Apache-2.0), local-first, and deterministic where it counts: no mod
 |---|---|
 | **See** | Every agent, its owner, what it loads and what it can reach, including the ones nobody approved |
 | **Decide** | One policy across every agent and team, previewed against real history before it goes live |
-| **Approve** | Irreversible actions wait for a person, in the terminal, IDE, CI, chat or on a phone. Silence means no |
+| **Approve** | Irreversible actions wait for a person: in the terminal, through a webhook to your own UI, in CI, chat, the IDE, on a phone, or the customer inside your app. Silence means no |
 | **Protect** | Credentials scoped to one call and one session, never held by the agent, revoked in a second |
 | **Stop** | Pause, quarantine or kill an agent or a fleet, with a receipt of what stopped |
 | **Spend** | Caps on money, requests and calls per task, team or fleet, and which models each agent may use |
@@ -24,22 +24,33 @@ agentic-suite is not an agent framework. It never plans, orchestrates or runs yo
 
 ## Start with agentgovern-core
 
-[**agentgovern-core**](https://github.com/agentic-suite/agentgovern-core) runs every agent action through one flow: **intake → decide → approve → enforce → record**. It works with Claude Code, Codex CLI, LangGraph, the OpenAI Agents SDK, PydanticAI and any MCP client. Every other repo in the suite builds on it.
+[**agentgovern-core**](https://github.com/agentic-suite/agentgovern-core) runs every agent action through one flow: **intake → decide → approve → enforce → record**. Every other repo in the suite builds on it.
 
-**Status:** 0.1.0 is being built, with a target of 2026-12-15.
+**Status:** planned, no code yet.
+
+- **0.1.0** (target 2026-12-15): govern a LangGraph agent and Claude Code locally. Declare each tool's risk, generate a starting policy, run it in shadow, approve in the terminal, verify the evidence offline.
+- **0.1.1**: the builder MVP. Govern a Python agent on LangGraph, LangChain, PydanticAI or the OpenAI Agents SDK from its first line, test it in pytest, and ship it as one container with webhook approvals, credential leases and stops.
+- **0.2.0**: production for one team: Kubernetes, more frameworks, TypeScript, Codex CLI and other coding agents, customers as policy inputs.
+- **0.3.0**: agent products with many customers: multi-tenant service, hosted runtimes (AgentCore, Foundry, Vertex), governance for agents in any language.
 
 ## Repositories
 
 | Repo | Role | Arrives | Status |
 |---|---|---|---|
-| [agentgovern-core](https://github.com/agentic-suite/agentgovern-core) | Governance engine, CLI and library | 0.1.0 | **Building** |
-| agentgovern-ide | Approvals inside VS Code and JetBrains | 0.1.0 | Planned |
+| [agentgovern-core](https://github.com/agentic-suite/agentgovern-core) | Governance engine, CLI and library; framework adapters as extras | 0.1.0 | **Building** |
+| agentgovern-ide | Approvals inside VS Code and JetBrains | 0.2.0 | Planned |
 | agentgovern-spec | Open specs and conformance kits for other vendors | 0.2.0 | Planned |
-| agentgovern-js | `npx agentgovern` and TypeScript types | 0.2.0 | Planned |
-| agentgovern-action | Approvals and attack checks in GitHub pull requests | 0.2.0 | Planned |
+| agentgovern-js | TypeScript client, `npx agentgovern`, LangGraph.js and Vercel AI SDK wrappers | 0.2.0 | Planned |
+| agentgovern-action | The agent release gate on pull requests; approvals as check runs | 0.2.0 | Planned |
 | agentgovern-packs | Signed policy and attack packs | 0.2.0 | Planned |
 | agentgovern-results | Published, rerunnable attack results | 0.2.0 | Planned |
 | agentgovern-plugin-template | Start your own adapter, channel or backend | 0.2.0 | Planned |
+| agentgovern-deploy | Signed images, Helm chart and sidecar, hosted-runtime recipes | 0.2.0 | Planned |
+| agentgovern-examples | Reference governed agents for every framework and runtime | 0.2.0 | Planned |
+| langchain-agentgovern | LangChain partner package for the core adapters | 0.2.0 | Planned |
+| agentgovern-gateway | Governance for agents in any language, through the gateways they already use | 0.3.0 | Planned |
+
+Each repo is created when its first feature starts.
 
 ## Get involved
 

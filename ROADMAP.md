@@ -1,63 +1,37 @@
 # Roadmap
 
-> **Shipped:** [agentwatch](https://github.com/agentic-suite/agentsec-agentwatch) **v0.3.0** (telemetry +
-> security-event layer), [agentdrill](https://github.com/agentic-suite/agentsec-agentdrill) **v0.1.0**
-> (adversarial testing), and [agentpolicy](https://github.com/agentic-suite/agentsec-agentpolicy) **v0.1.0**
-> (the Cedar policy decision point). Wave 0's remaining tools (agentkeys, agenthalt) are **planned** — their
-> PRDs and WBS are complete.
+> **Status:** planned, no code yet. Every release is a target until it ships with its results files. The detailed plan, with the release of every requirement, lives in the [agentgovern-core roadmap](https://github.com/agentic-suite/agentgovern-core/blob/main/docs/prd/09-roadmap.md).
 
-**One brand, one install.** Each wave proves exactly one headline capability — and no wave ships
-unless its tools can be demoed to a real user in under 10 minutes.
+agentic-suite ships the libraries and SDKs agents are built with to be governed, secure and observable. It integrates with the frameworks teams already use and never rebuilds them. Each release has one claim a builder can say out loud.
 
-| Wave | Claim | Headline tools |
+| Release | What a builder can say | Repos |
 |---|---|---|
-| **0** | *Stop it* | agentwatch · agentpolicy · agentkeys · agenthalt · agentdrill |
-| **1** | *Gate it* | agentgate · policyweave · agentseatbelt |
-| **2** | *Can't evade it* | agentkernel · budgets · step-up · graduated stops |
-| **3** | *Prove it* | agentcomply · fleet aggregation · marketplace rule packs |
+| **0.1.0** (target 2026-12-15) | "I govern my LangGraph agent and my Claude Code locally." | agentgovern-core |
+| **0.1.1** | "I wrote a decent agent, governed it from the first line, tested it and shipped it." | agentgovern-core |
+| **0.2.0** | "It runs in production on Kubernetes, my team operates it, and it works with the framework we use." | core, plus spec, js, action, packs, results, plugin-template, deploy, examples, langchain-agentgovern, ide |
+| **0.3.0** | "We sell an agent product on it: many customers, cloud agent platforms, high availability." | core, plus gateway |
+| **Later** | "We can pin it, get it reviewed, and use it for payments, real-time and cross-company agents." | core |
 
-The capability order is fixed: **monitor → alert → block/limit → revoke**.
+## 0.1.0 — govern a LangGraph agent and Claude Code
 
-## Wave 0 — thin-slice meta-MVP
+Declare each tool's risk where you define it, generate a starting Cedar policy, run it in shadow, then enforce. Decisions explain themselves; irreversible actions wait for a person in the terminal, bound to the exact action, and timeout means deny. A tamper-evident ledger and evidence bundles anyone can verify offline. Claude Code guarded and approved, live-verified. agentgovern attacks itself and publishes its misses.
 
-Proves *one harness, all four capabilities, in 15 minutes* (Claude Code first, monitor-only by
-default). Shipped as **one** install, not five launches.
+## 0.1.1 — the builder MVP
 
-- **agentwatch v0.3.0 ✅ shipped** — record every tool call; OpenTelemetry GenAI + the open security-event schema
-- **agentpolicy v0.1.0 ✅ shipped** — Cedar PDP: allow / deny / ask / rate-limit / redact
-- **agentkeys v0.1** — never-in-context credential broker + one-command revoke
-- **agenthalt v0.1.0 planned** — composed stop across layers + evidence snapshot + proof-of-stop receipt
-  ([PRD](https://github.com/agentic-suite/agentsec-agenthalt/blob/main/docs/prd/README.md) ·
-  [WBS](https://github.com/agentic-suite/agentsec-agenthalt/blob/main/docs/wbs/v0.1.0/wbs-v0.1.0-index.md))
-- **agentdrill v0.1.0 ✅ shipped** — attack packs that gate the rest
-- **agentinbox v0.1.0 ✅ shipped** — the human half of every ask-gate: decision-ready cards, terminal /
-  desktop / CI / signed-webhook answers (no chat platform required), timeout = deny, escalation, flood
-  protection, hash-chained evidence. Published on PyPI (`pip install agentsec-agentinbox`), tagged
-  `v0.1.0`, with a published field-test report (47 PASS / 6 FAIL — 4 known container test-setup/env
-  issues + 2 study cases by design), security audit, and generated compatibility matrix.
-- **One install:** `npx @agentic-suite/cli init` (monitor-only by default)
+LangChain `create_agent` middleware, PydanticAI and the OpenAI Agents SDK beside LangGraph. Model-call cost and budgets per thread and task. Approvals through a signed webhook to Slack, an admin tool or your own UI, and in CI. Agents hold references, never secrets: credential leases for in-process tools, container secret backends, revoke in a second. Pause, quarantine and kill with a receipt; an egress allow-list. One headless container. A pytest test kit and `agentgovern test` in CI. Three reference agents, including a refunds agent, and a design partner running one for a week.
 
-**Exit gate:** all four capabilities running on Claude Code in ≤15 min, zero code changes, and the
-three demos (Replit gate, poisoned-tool block, kill-switch) reproducible from the README.
+## 0.2.0 — production for one team
 
-## Wave 1 — gate it
+Kubernetes sidecar, cloud secret managers, chat and phone approvals, step-up and quorum. Taint labels for untrusted input, memory and retrieval rules, the customer an agent serves as a policy input, and that customer approving inside your app. Delegation across services. CrewAI, Microsoft Agent Framework, Google ADK, LlamaIndex, smolagents and Strands; Codex CLI and other coding agents; TypeScript through agentgovern-js. Event subscriptions, a local control API, an extension SDK, compliance reports, backtests and attack packs against your deployed stack, with results anyone can rerun.
 
-agentgate v1.0 (spec-conformant MCP OAuth 2.1 proxy + tool-trust/change-detection) · policyweave
-v0.1 (Claude Code + Cursor targets) · agentseatbelt v0.1 (macOS wedge) · agentdrill MCP attack
-packs (poisoning / shadowing / rug-pull).
+## 0.3.0 — commercial agents
 
-## Wave 2 — can't evade it
+A multi-tenant, highly available service with SSO and roles. Agents on AWS Bedrock AgentCore, Microsoft Foundry and Google Vertex AI, stopped through the layers that reach them, with receipts that say `confirmed` only when the runtime confirms. Cloud agent identities, durable workflows, fleet stops, gradual policy rollout, data residency. Governance for agents in any language through the gateways they already use.
 
-agentkernel v1.0 (Linux eBPF, process-lineage attribution) · agentpolicy blast-radius budgets ·
-agentkeys step-up issuance + stdio MCP credential virtualization · agenthalt graduated stops and
-dead-man switches.
+## Later
 
-## Wave 3 — prove it
-
-agentcomply v1.0 (SOC 2 / ISO 42001 evidence automation) · policyweave enterprise lock mode · fleet
-aggregation · marketplace rule packs · A2A support as the spec stabilizes.
+Stable contracts and a long-term-support line (1.0), commercial readiness (a second maintainer, an independent security review), trust between companies' agents, run attestations, agent payment mandates, real-time agents, earned autonomy, Windows, and browser and computer-use agents.
 
 ## Honesty
 
-Per-tool status is published as it really is. See each repository's README `Status` section, and the
-[org profile](./profile/README.md). A public benchmark (including what we miss) is planned.
+Status is published as it really is, in each repository's README. Every public number comes from a results file, misses included.
