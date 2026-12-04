@@ -2,7 +2,7 @@
 
 > **Status:** planned, no code yet. Every release is a target until it ships with its results files. The detailed plan, with the release of every requirement, lives in the [agentgovern-core roadmap](https://github.com/agentic-suite/agentgovern-core/blob/main/docs/prd/09-roadmap.md).
 
-agentic-suite ships the libraries and SDKs agents are built with to be governed, secure and observable. It integrates with the frameworks teams already use and never rebuilds them. Each release has one claim a builder can say out loud.
+agentic-suite is the end-to-end suite for AI agents: build, govern, deploy, monitor. It integrates with the frameworks and runtimes teams already use and never rebuilds them. The builder (agentbuilder-core) has no release assigned yet. Each release has one claim a builder can say out loud.
 
 | Release | What a builder can say | Repos |
 |---|---|---|

@@ -1,8 +1,8 @@
 # agentic-suite
 
-**Libraries and SDKs that make the agents you build governed, secure and observable.**
+**The end-to-end suite for AI agents: build, govern, deploy, monitor.**
 
-Agents can already ship code, change infrastructure, answer customers and spend money. agentic-suite is the code you build them with so you stay in charge. Keep your framework: LangGraph, LangChain, the OpenAI Agents SDK, PydanticAI or your own. agentic-suite adds what none of them provides. A readable policy decides what an agent may do, a person approves what can't be undone, the agent never holds your credentials, one command stops it, and a tamper-evident record shows who allowed what.
+Agents can already ship code, change infrastructure, answer customers and spend money. With agentic-suite you write only the business logic: the tool functions that hold your rules. The suite builds the agent on the framework you choose (LangGraph, the OpenAI Agents SDK, PydanticAI, CrewAI and others) and supplies the SDKs it needs. It checks every action against your policy and deploys the agent to the runtime you use, Amazon Bedrock first. While the agent runs, the suite records and monitors every model and tool call. A readable policy decides what an agent may do, a person approves what can't be undone, the agent never holds your credentials, one command stops it, and a tamper-evident record shows who allowed what.
 
 Open source (Apache-2.0), local-first, and deterministic where it counts: no model decides what an agent is allowed to do.
 
@@ -10,6 +10,9 @@ Open source (Apache-2.0), local-first, and deterministic where it counts: no mod
 
 | | |
 |---|---|
+| **Build** | Pick a framework and write your tool functions. The suite generates the project and supplies the framework, model and SaaS SDKs, a local run with mocked services, and tests |
+| **Deploy** | Deploy the agent to the runtime you use, Amazon Bedrock first, then Kubernetes and other hosted runtimes |
+| **Monitor** | Telemetry of every model and tool call, exported to the tools you already use, with session replay and metrics |
 | **See** | Every agent, its owner, what it loads and what it can reach, including the ones nobody approved |
 | **Decide** | One policy across every agent and team, previewed against real history before it goes live |
 | **Approve** | Irreversible actions wait for a person: in the terminal, through a webhook to your own UI, in CI, chat, the IDE, on a phone, or the customer inside your app. Silence means no |
@@ -20,7 +23,7 @@ Open source (Apache-2.0), local-first, and deterministic where it counts: no mod
 | **Test** | Real attacks replayed against your own setup, judged by independent witnesses, misses published |
 | **Extend** | Open specs, an SDK and a control API, so your tools plug into the same decisions, approvals and evidence |
 
-agentic-suite is not an agent framework. It never plans, orchestrates or runs your agents. It sits beside the framework you already use.
+agentic-suite is not an agent framework or a hosting platform. It builds your agent on the framework you choose, deploys it to the runtime you use (Amazon Bedrock first), and governs and monitors it while it runs. The framework still plans and orchestrates the agent's steps.
 
 ## Start with agentgovern-core
 
@@ -38,6 +41,7 @@ agentic-suite is not an agent framework. It never plans, orchestrates or runs yo
 | Repo | Role | Arrives | Status |
 |---|---|---|---|
 | [agentgovern-core](https://github.com/agentic-suite/agentgovern-core) | Governance engine, CLI and library; framework adapters as extras | 0.1.0 | **Building** |
+| agentbuilder-core | The builder: you write the business logic, it generates the agent and deploys it to Bedrock | Not set | Planned |
 | agentgovern-ide | Approvals inside VS Code and JetBrains | 0.2.0 | Planned |
 | agentgovern-spec | Open specs and conformance kits for other vendors | 0.2.0 | Planned |
 | agentgovern-js | TypeScript client, `npx agentgovern`, LangGraph.js and Vercel AI SDK wrappers | 0.2.0 | Planned |
